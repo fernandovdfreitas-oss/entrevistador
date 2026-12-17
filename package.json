@@ -1,0 +1,27 @@
+{
+  "name": "entrevistador",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agente de IA que conduz entrevistas de pesquisa a partir de um roteiro configurável",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/servidor.ts",
+    "demo": "node --env-file-if-exists=.env src/servidor.ts --demo",
+    "exportar": "node src/exportar.ts",
+    "simular": "node --env-file-if-exists=.env src/simular.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

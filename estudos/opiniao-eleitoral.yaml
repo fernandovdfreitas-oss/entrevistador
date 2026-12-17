@@ -1,0 +1,81 @@
+# Exemplo 2: questionário de opinião, com texto idêntico para todos.
+# Cidade, candidaturas e responsável são fictícios.
+id: opiniao-eleitoral
+titulo: Opinião sobre a cidade de Vila Aurora
+responsavel: Projeto de demonstração, com cidade e candidaturas fictícias
+objetivo: Medir avaliação da prefeitura, principal problema da cidade e intenção de voto.
+publico: Eleitores com 16 anos ou mais de Vila Aurora, uma cidade fictícia
+modo: questionario
+tom: Neutro, cordial e direto
+
+apresentacao: >
+  Olá! Eu sou um assistente de inteligência artificial e faço pesquisas de opinião.
+  São poucas perguntas sobre a cidade de Vila Aurora e levam uns três minutos.
+  Não precisa dizer seu nome. Você pode pular perguntas e parar quando quiser.
+  As respostas ficam guardadas para a pesquisa. Você aceita participar?
+
+encerramento: Terminamos. Obrigado pela participação.
+
+apoio: >
+  Sinto muito que você esteja passando por isso. Eu sou uma inteligência artificial e não consigo prestar socorro.
+  Em emergência, ligue 190 ou 192. Para apoio emocional, o CVV atende de graça no 188, a qualquer hora.
+  Em caso de violência contra a mulher, ligue 180.
+
+informacoes:
+  - É um projeto pessoal, sem financiamento. Ninguém paga pela pesquisa.
+  - A entrevista é feita por uma inteligência artificial.
+  - As respostas ficam guardadas no computador de quem faz a pesquisa, com um código aleatório no lugar do nome.
+  - A pesquisa não registra telefone nem e-mail, e ninguém entra em contato depois.
+  - As mensagens passam pelo serviço de inteligência artificial da empresa Anthropic, que gera as falas do entrevistador.
+  - É um projeto de demonstração. A cidade e as candidaturas não existem.
+  - Nenhum partido ou candidatura participa da pesquisa.
+  - Não existe resposta certa ou errada, e a pesquisa não altera nenhum benefício.
+
+perguntas:
+  - id: idade
+    tipo: escolha
+    pergunta: Qual é a sua faixa de idade?
+    opcoes:
+      - { id: menos_16, texto: Menos de 16 anos }
+      - { id: de_16_24, texto: 16 a 24 anos }
+      - { id: de_25_44, texto: 25 a 44 anos }
+      - { id: de_45_59, texto: 45 a 59 anos }
+      - { id: mais_60, texto: 60 anos ou mais }
+
+  # Quem tem menos de 16 ou não informa a idade não segue para as próximas perguntas.
+  # Sem aprofundamento: a primeira resposta espontânea é o dado.
+  - id: problema
+    tipo: aberta
+    se: &eleitor { pergunta: idade, em: [de_16_24, de_25_44, de_45_59, mais_60] }
+    pergunta: Na sua opinião, qual é o principal problema da cidade hoje?
+    objetivo: Registrar o problema citado espontaneamente, nas palavras da pessoa.
+    max_aprofundamentos: 0
+
+  - id: avaliacao
+    tipo: escolha
+    se: *eleitor
+    pergunta: Na sua opinião, a administração da prefeitura está sendo ótima, boa, regular, ruim ou péssima?
+    opcoes:
+      - { id: otima, texto: Ótima }
+      - { id: boa, texto: Boa }
+      - { id: regular, texto: Regular }
+      - { id: ruim, texto: Ruim }
+      - { id: pessima, texto: Péssima }
+
+  - id: voto_espontaneo
+    tipo: aberta
+    se: *eleitor
+    pergunta: Se a eleição para a prefeitura fosse hoje, em quem você votaria?
+    objetivo: Registrar o nome citado espontaneamente, sem sugerir nenhum.
+    max_aprofundamentos: 0
+
+  - id: voto_estimulado
+    tipo: escolha
+    se: *eleitor
+    pergunta: E se as opções fossem estas, em quem você votaria?
+    embaralhar: true
+    opcoes:
+      - { id: candidatura_a, texto: Alba Nogueirol }
+      - { id: candidatura_b, texto: Breno Castanhal }
+      - { id: candidatura_c, texto: Célia Montarroio }
+      - { id: branco_nulo, texto: Branco ou nulo, fixa: true }

@@ -1,0 +1,80 @@
+# Exemplo 1: conversa com usuários de uma política pública.
+# Estudo de demonstração, sem vínculo com nenhum governo.
+id: bilhete-unico
+titulo: Como é usar o Bilhete Único Intermunicipal
+responsavel: Projeto de demonstração, sem vínculo com o governo
+objetivo: >
+  Entender como o benefício entra na rotina de quem usa transporte entre cidades,
+  onde as pessoas travam e o que fazem quando algo dá errado.
+publico: Pessoas que usam ou já usaram o Bilhete Único Intermunicipal no estado do Rio de Janeiro
+modo: conversa
+tom: Acolhedor, simples e respeitoso, como uma boa pesquisadora conversando sem pressa
+
+apresentacao: >
+  Olá! Eu sou um assistente de inteligência artificial e faço entrevistas de pesquisa.
+  Quero entender como é usar o Bilhete Único Intermunicipal. Leva uns dez minutos.
+  Não precisa dizer seu nome nem seus documentos. Você pode pular perguntas e parar quando quiser.
+  As respostas ficam guardadas para a pesquisa. Você aceita participar?
+
+encerramento: Era isso. Obrigado por contar a sua experiência, ela ajuda a entender o que precisa melhorar.
+
+apoio: >
+  Sinto muito que você esteja passando por isso. Eu sou uma inteligência artificial e não consigo prestar socorro.
+  Em emergência, ligue 190 ou 192. Para apoio emocional, o CVV atende de graça no 188, a qualquer hora.
+  Em caso de violência contra a mulher, ligue 180.
+
+informacoes:
+  - É um projeto pessoal, sem financiamento. Ninguém paga pela pesquisa.
+  - A entrevista é feita por uma inteligência artificial.
+  - As respostas ficam guardadas no computador de quem faz a pesquisa, com um código aleatório no lugar do nome.
+  - A pesquisa não registra telefone nem e-mail, e ninguém entra em contato depois.
+  - As mensagens passam pelo serviço de inteligência artificial da empresa Anthropic, que gera as falas do entrevistador.
+  - É um projeto de demonstração, sem vínculo com o governo nem com empresas de transporte.
+  - A pesquisa não resolve problemas do cartão e não altera o benefício de ninguém.
+  - Não é preciso informar nome, CPF nem número do cartão.
+
+perguntas:
+  - id: uso
+    tipo: escolha
+    pergunta: Você usa o Bilhete Único Intermunicipal hoje?
+    opcoes:
+      - { id: uso, texto: Uso }
+      - { id: usei, texto: Já usei e parei }
+      - { id: nunca, texto: Nunca usei }
+
+  - id: rotina
+    tipo: aberta
+    se: { pergunta: uso, em: [uso, usei] }
+    pergunta: Me conta como foi a última vez que você usou o bilhete, desde que saiu de casa.
+    objetivo: Reconstruir um trajeto real, com os meios de transporte, as trocas e os momentos de dificuldade.
+
+  - id: parou
+    tipo: aberta
+    se: { pergunta: uso, em: [usei] }
+    pergunta: O que aconteceu para você parar de usar?
+    objetivo: Saber se a saída foi por mudança de vida, problema no cadastro, regra do benefício ou outra causa.
+
+  - id: barreira
+    tipo: aberta
+    se: { pergunta: uso, em: [nunca] }
+    pergunta: O que você já ouviu falar sobre esse bilhete?
+    objetivo: Descobrir por que a pessoa nunca usou, separando falta de informação, falta de necessidade e dificuldade de acesso.
+
+  - id: problema
+    tipo: aberta
+    se: { pergunta: uso, em: [uso, usei] }
+    pergunta: Pensa numa vez em que algo não funcionou com o bilhete. O que você fez?
+    objetivo: Entender o problema, a quem a pessoa recorreu, quanto tempo levou e o que custou para ela.
+
+  - id: facilidade
+    tipo: escala
+    se: { pergunta: uso, em: [uso, usei] }
+    pergunta: De 1 a 5, como é usar o bilhete no dia a dia? 1 é muito difícil e 5 é muito fácil.
+    min: 1
+    max: 5
+
+  - id: mudanca
+    tipo: aberta
+    pergunta: Se você pudesse mudar uma coisa no transporte entre cidades, o que seria?
+    objetivo: Identificar a prioridade da pessoa e o motivo por trás dela.
+    max_aprofundamentos: 1
